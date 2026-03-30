@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start-http-server",
+      "type": "shell",
+      "command": "http-server -p 8080",
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^Starting up http-server.*$"
+            },
+            {
+              "regexp": "^Available on: http://.*$"
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "Starting up http-server",
+            "endsPattern": "Available on: http://.*$"
+          }
+        }
+      ]
+    }
+  ]
+}
