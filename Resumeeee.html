@@ -5,84 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Charles Kent Duron - Resume</title>
 
-  <!-- Link External CSS -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
+
 <body>
 
-  <div class="container" id="resume">
+<div class="container">
 
-    <button class="btn" onclick="downloadPDF()">Download as PDF</button>
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="Charles_Kent_Duron_Resume_4.pdf" download class="btn">Download PDF</a>
+    <button class="btn toggle" onclick="toggleDark()">🌙 Dark Mode</button>
+  </div>
 
-    <h1>CHARLES KENT DURON</h1>
-    <p class="contact">
-      Caloocan City • +63 947 801 5749 • charlesduron997@gmail.com
-    </p>
+  <div class="profile-header">
+    <img src="2X2.jpg" class="profile-pic" alt="Charles Kent Duron profile picture">
+    <h1>Charles Kent Duron</h1>
+    <p class="subtitle">Computer Science Graduate • Frontend Developer</p>
+    <p class="contact">📍 Caloocan • 📞 +63 947 801 5749 • ✉️ charlesduron997@gmail.com</p>
+  </div>
 
-    <h2>Professional Summary</h2>
+  <div class="section fade">
+    <h2><i class="fa-solid fa-user"></i> Professional Summary</h2>
     <p>
-      Detail-oriented Computer Science graduate with a passion for front-end development.
-      Experienced in Angular, Laravel, and responsive UI design.
+      Passionate Computer Science graduate focused on building modern, responsive, and user-friendly applications.
     </p>
+  </div>
 
-    <h2>Experience</h2>
-    <p><strong>Intern – Data Encoder</strong></p>
-    <ul>
-      <li>Accurate data entry and encoding</li>
-      <li>Maintained digital records</li>
-      <li>Verified data accuracy</li>
-      <li>Handled confidential information</li>
-    </ul>
+  <div class="section fade">
+    <h2><i class="fa-solid fa-code"></i> Skills</h2>
 
-    <h2>Technical Skills</h2>
-    <div class="grid">
-      <ul>
-        <li>Angular</li>
-        <li>HTML, CSS, JavaScript</li>
-        <li>TypeScript</li>
-      </ul>
-      <ul>
-        <li>Laravel</li>
-        <li>GraphQL</li>
-        <li>Git & GitHub</li>
-      </ul>
-    </div>
-
-    <h2>Soft Skills</h2>
-    <ul>
-      <li>Communication & teamwork</li>
-      <li>Problem-solving</li>
-      <li>Time management</li>
-      <li>Adaptability</li>
-    </ul>
-
-    <h2>Education</h2>
-    <p><strong>BS Computer Science</strong><br>
-    St. Clare College of Caloocan (2021–2025)</p>
-
-    <p><strong>STEM</strong><br>
-    Our Lady of Fatima University (2017–2019)</p>
-
-    <h2>Certifications</h2>
-    <ul>
-      <li>Responsive Web Design – freeCodeCamp</li>
-      <li>JavaScript Algorithms & Data Structures – freeCodeCamp</li>
-    </ul>
-
-    <h2>Reference</h2>
-    <p>
-      Annaliza Bayle Duron<br>
-      09452692629<br>
-      annazona0709@gmail.com
-    </p>
+    <div class="skill-bar"><span>HTML</span><div class="bar"><div class="fill fill-90"></div></div></div>
+    <div class="skill-bar"><span>CSS</span><div class="bar"><div class="fill fill-85"></div></div></div>
+    <div class="skill-bar"><span>JavaScript</span><div class="bar"><div class="fill fill-80"></div></div></div>
+    <div class="skill-bar"><span>Angular</span><div class="bar"><div class="fill fill-75"></div></div></div>
 
   </div>
 
-  <script>
-    function downloadPDF() {
-      window.print();
+  <div class="section fade">
+    <h2><i class="fa-solid fa-laptop-code"></i> Projects</h2>
+
+    <div class="projects">
+
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>Porfolio_2.0 <a href="https://github.com/Charles2500/PORTPOLYO-2.0.git" target="_blank" rel="noopener noreferrer" title="View project on GitHub">View on GitHub</a></p>
+      </div>
+
+      <div class="project">
+        <h3>Weather App</h3>
+        <p>API-based real-time weather system.</p>
+      </div>
+
+      <div class="project">
+        <h3>Library System</h3>
+        <p>Java system for managing books.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section fade">
+    <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+    <p><strong>BS Computer Science</strong><br>St. Clare College (2021–2025)</p>
+  </div>
+
+</div>
+
+<script>
+function downloadPDF() {
+  window.print();
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+const fadeElements = document.querySelectorAll(".fade");
+
+window.addEventListener("scroll", () => {
+  fadeElements.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add("show");
     }
-  </script>
+  });
+});
+</script>
 
 </body>
 </html>
